@@ -1,10 +1,10 @@
 {
   "name": "@local/dsh-compact-sidebar",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "private": true,
   "description": "Compact interface with custom project groups, horizontal panel icons, + New and a denser workspace browser.",
   "repository": { "type": "git", "url": "git+https://github.com/xSpiRUSx/dsh-compact-sidebar.git" },
-  "engines": { "dsh": "0.2.2-rc.2 || 0.2.2-rc.3" },
+  "engines": { "dsh": "0.2.2-rc.2 || 0.2.2-rc.3 || 0.3.0-rc.1" },
   "type": "module",
   "exports": {
     ".": "./index.js",

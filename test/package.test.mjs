@@ -10,6 +10,9 @@ test('manifest exports existing runtime and display resources', async () => {
   const pkg = JSON.parse(await text('package.json'));
   assert.equal(pkg.name, '@local/dsh-compact-sidebar');
   assert.match(pkg.version, /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/);
+  for (const version of ['0.2.2-rc.2', '0.2.2-rc.3', '0.3.0-rc.1']) {
+    assert.ok(pkg.engines.dsh.split(' || ').includes(version), `missing DSH ${version}`);
+  }
   assert.equal(pkg.type, 'module');
   assert.equal(pkg.dsh.client.platform, 'web');
   assert.equal(pkg.dsh.client.immediately, true);
@@ -113,4 +116,13 @@ test('panel navigation becomes an icon toolbar without replacing native actions'
     const { meta } = JSON.parse(await text(`locale/${language}.json`));
     assert.match(meta.description, /горизонталь|horizontal/);
   }
+});
+
+test('panel badges do not reserve flex space or intercept clicks in the expanded toolbar', async () => {
+  const client = await shellText();
+  assert.match(client, /\$\{expanded\} \.wtg9ga_panelEntry \.wtg9ga_panelRow \{\s*position: relative;/);
+  const badge = client.match(/\$\{expanded\} \.wtg9ga_panelEntry \.wtg9ga_panelRow > \.wtg9ga_panelTrailing \{([^}]+)\}/)?.[1];
+  assert.ok(badge);
+  for (const rule of ['position: absolute;', 'inset-inline-end: 1px;', 'min-width: 0;', 'pointer-events: none;']) assert.ok(badge.includes(rule), rule);
+  assert.doesNotMatch(badge, /display:\s*none/);
 });

@@ -28,6 +28,10 @@ test('installed sidebar exposes the scrollport and session controls targeted by 
   assert.match(contract, /readonly onDismiss: \(\) => void/);
   assert.match(source, /renderSlot\('sidebar.panellist.actions', \{ entries, onOpen, onPinnedChange, onDismiss \}\)/);
   const sessionClasses = ['newSession'];
+  if (source.includes('sidebar.panel.trailing') || manifest.version === '0.3.0-rc.1') {
+    assert.match(source, /<button\b[^>]*className=\{css\.panelRow\}[\s\S]*?<span id=\{trailing\} className=\{css\.panelTrailing\}>\{renderFactorySlot\('sidebar\.panel\.trailing'/);
+    sessionClasses.push('panelTrailing');
+  }
   if (manifest.version !== '0.2.2-rc.2') {
     assert.match(source, /<div className=\{css\.newSessionRow\}>\s*\{renderSlot\('sidebar\.session\.action'[\s\S]*?<button\s+type="button"\s+className=\{css\.newSession\}/);
     sessionClasses.push('newSessionRow');

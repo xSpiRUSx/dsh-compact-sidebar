@@ -1036,6 +1036,25 @@ window.__ModuleLoader__.load({
       ${scope}:not(.wtg9ga_collapsed) .wtg9ga_panelList .wtg9ga_panelTitle {
         display: none !important;
       }
+      /* DSH 0.3 reserves space for the trailing slot even when it renders
+         nothing. Keep it as a badge on the button, outside the icon's flow. */
+      ${expanded} .wtg9ga_panelEntry .wtg9ga_panelRow {
+        position: relative;
+      }
+      ${expanded} .wtg9ga_panelEntry .wtg9ga_panelRow > .wtg9ga_panelTrailing {
+        position: absolute;
+        inset-block-start: 1px;
+        inset-inline-end: 1px;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      /* No need to fade a badge for the hover pin when that pin lives in More. */
+      ${expanded}:has([data-compact-panel-actions="true"]) .wtg9ga_panelEntry .wtg9ga_panelTrailing {
+        opacity: 1;
+      }
       html[data-windows-titlebar] ${scope} > .wtg9ga_logoRow {
         height: 0 !important;
         min-height: 0 !important;
