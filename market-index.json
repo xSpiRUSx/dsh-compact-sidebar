@@ -12,7 +12,7 @@
         "en": "Custom project groups, horizontal + New and panel icons, no branding, and a 90% workspace list. Conversation scale stays unchanged.",
         "ru": "Произвольные группы проектов, «+ New» и иконки панелей горизонтальным рядом, список в масштабе 90% и без логотипа. Масштаб чата не меняется."
       },
-      "icon": "https://raw.githubusercontent.com/xSpiRUSx/dsh-compact-sidebar/1828dc5e6d61af473d33519e13f59be65324ae92/icon.svg",
+      "icon": "https://raw.githubusercontent.com/xSpiRUSx/dsh-compact-sidebar/ae67a5334d884b5f95b6bf7b1ed4eb4ffc6402a5/icon.svg",
       "author": "xSpiRUSx",
       "repository": {
         "url": "https://github.com/xSpiRUSx/dsh-compact-sidebar"
@@ -25,6 +25,18 @@
         ]
       },
       "versions": [
+        {
+          "version": "1.4.2",
+          "publishTimestamp": 1797228914,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xSpiRUSx/dsh-compact-sidebar",
+            "commit": "ae67a5334d884b5f95b6bf7b1ed4eb4ffc6402a5"
+          },
+          "engines": {
+            "dsh": "0.2.2-rc.2 || 0.2.2-rc.3 || 0.3.0-rc.1"
+          }
+        },
         {
           "version": "1.4.1",
           "publishTimestamp": 1795160926,
